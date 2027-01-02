@@ -1013,16 +1013,17 @@ app.post('/api/orders', async (req, res) => {
     }
 
     // إشعار للأجهزة اللي سبق فعلت Push من صفحة الأدمن
+
     sendPushToAdmins({
-      title: 'LANADA — كوموند جديدة',
-      body: `${order.shippingAddress.fullName} دار كوموند بـ${Number(
-        order.totalAmount || 0
-      ).toLocaleString('fr-FR')} DH`,
-      url: '/admin',
-      tag: `order-${order._id}`
-    }).catch((error) => {
-      console.error('Could not send admin push:', error.message);
-    });
+  title: 'New Order - LANADA',
+  body: `A new order has been placed. Total: ${Number(
+    order.totalAmount || 0
+  ).toLocaleString('en-US')} DH`,
+  url: '/admin',
+  tag: `order-${order._id}`
+}).catch((error) => {
+  console.error('Could not send admin push:', error.message);
+});
 
     res.status(201).json({
       success: true,
